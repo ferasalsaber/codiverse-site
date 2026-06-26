@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Codi-verse — Learn · Code · Create</title>
+<meta name="description" content="Codi-verse is where kids learn to code and explore tech, through play. Launching soon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple: #6F4FE8;
+    --purple-deep: #4A2FAE;
+    --amber: #F5C242;
+    --lavender: #CBBBFA;
+    --white: #FFFFFF;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    min-height: 100%;
+    font-family: 'Nunito', sans-serif;
+    color: var(--white);
+    background: linear-gradient(160deg, var(--purple) 0%, var(--purple-deep) 100%);
+    overflow-x: hidden;
+  }
+
+  .shapes {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .shape {
+    position: absolute;
+    opacity: 0.5;
+    animation: drift ease-in-out infinite;
+  }
+
+  .circle { border-radius: 50%; background: var(--amber); }
+  .square { border-radius: 28%; background: var(--lavender); transform: rotate(12deg); }
+  .tri {
+    width: 0; height: 0;
+    border-left: 26px solid transparent;
+    border-right: 26px solid transparent;
+    border-bottom: 44px solid var(--white);
+    opacity: 0.35;
+  }
+
+  .s1 { width: 26px; height: 26px; left: 8%;  top: 18%; animation-duration: 9s; }
+  .s2 { width: 40px; height: 40px; left: 82%; top: 12%; animation-duration: 12s; animation-delay: -3s; }
+  .s3 { width: 20px; height: 20px; left: 88%; top: 70%; animation-duration: 8s;  animation-delay: -1s; }
+  .s4 { width: 34px; height: 34px; left: 6%;  top: 72%; animation-duration: 11s; animation-delay: -5s; }
+  .s5 { left: 47%; top: 8%;  animation-duration: 10s; animation-delay: -2s; }
+  .s6 { left: 15%; top: 45%; animation-duration: 13s; animation-delay: -6s; }
+
+  @keyframes drift {
+    0%   { transform: translateY(0) rotate(0deg); }
+    50%  { transform: translateY(-22px) rotate(10deg); }
+    100% { transform: translateY(0) rotate(0deg); }
+  }
+
+  main {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 32px 24px;
+  }
+
+  .logo {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 18px 40px rgba(30, 14, 90, 0.45);
+  }
+
+  .description {
+    margin: 28px 0 0;
+    max-width: 460px;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.6;
+    color: #EFE9FF;
+  }
+
+  .status {
+    margin-top: 30px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 9px 18px;
+    border-radius: 100px;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--amber);
+    box-shadow: 0 0 0 0 rgba(245, 194, 66, 0.6);
+    animation: pulse 1.8s ease-out infinite;
+  }
+
+  .contact {
+    margin-top: 26px;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--white);
+    text-decoration: none;
+    border-bottom: 2px solid var(--amber);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .contact:hover { color: var(--amber); }
+  .contact:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: rgba(255, 255, 255, 0.55);
+    padding: 18px 0 26px;
+  }
+
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(245, 194, 66, 0.55); }
+    100% { box-shadow: 0 0 0 8px rgba(245, 194, 66, 0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shape { animation: none; }
+    .dot { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="shapes" aria-hidden="true">
+  <span class="shape circle s1"></span>
+  <span class="shape square s2"></span>
+  <span class="shape circle s3"></span>
+  <span class="shape square s4"></span>
+  <span class="shape tri s5"></span>
+  <span class="shape tri s6"></span>
+</div>
+
+<main>
+  <img class="logo" src="logo.jpg" alt="Codi-verse — Learn, Code, Create">
+  <p class="description">Codi-verse is where curious minds learn to code, build amazing projects, and explore the technologies shaping tomorrow.</p>
+  <div class="status"><span class="dot"></span> New adventures are loading... 🚀</div>
+  <a class="contact" href="mailto:info@codi-verse.com">Say hello → info@codi-verse.com</a>
+</main>
+
+<footer>© 2026 Codi-verse · made with curiosity</footer>
+
+</body>
+</html>
